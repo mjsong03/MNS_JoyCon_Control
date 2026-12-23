@@ -285,6 +285,19 @@ MNS_JoyCon_Control/
 
 기존 실험에서 구동 동작을 확인하였으며, 현재 저장소에 정리된 독립 실행 버전은 추가적인 하드웨어 검증이 필요합니다.
 
+### 8.1 Real-Time Magnetic Field Command Monitoring
+
+Joy-Con의 조작에 따라 각 코일의 목표 자기장과 인가 전압이
+실시간으로 계산되는 과정을 MATLAB에서 확인하였습니다.
+
+- Real-time joystick input acquisition
+- Magnetic field command calculation
+- Coil voltage calculation
+- Real-time monitoring in MATLAB
+
+https://github.com/user-attachments/assets/17c9ae52-51f6-49ad-9add-d26a7c2f363c
+
+
 ## 9. Limitations & Future Work
 
 ### Current Limitations
