@@ -88,14 +88,12 @@ MNS는 균일 자기장과 자기장 구배를 생성하는 코일들로 구성�
 
 현재 제어 프로그램에서는 HC, USCy, MC, GSC의 4개 코일 계통을 사용합니다.
 
-<details>
-<summary>Coil Wiring and Hardware Connections</summary>
-
 <p align="center">
   <img src="coil_wiring.jpg" width="350">
 </p>
-
-</details>
+<p align="center">
+  <em>Coil Wiring and Hardware Connections</em>
+</p>
 
 ### 4.2 Hardware Specifications
 
