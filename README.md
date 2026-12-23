@@ -5,6 +5,11 @@ MATLAB-based magnetic robot rotation and translation control using Joy-Con and a
 
 > MATLAB-based Magnetic Robot Actuation using a Magnetic Navigation System
 
+- **Period** : 2025.02 – 2025.04
+- **Organization** : Kwangwoon University, Magnetic Robotics Lab
+- **Role** : Research Intern
+- **Tech Stack** : MATLAB, Serial Communication, Electromagnetics
+- 
 전자기 코일로 구성된 MNS(Magnetic Navigation System)와 Joy-Con을 활용하여 자기 로봇의 회전 및 병진 운동을 제어하는 프로젝트입니다.
 
 `MATLAB` `Electromagnetics` `Serial Communication` `Robotics` `Open-loop Control`
