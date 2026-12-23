@@ -26,6 +26,13 @@ MATLAB-based magnetic robot rotation and translation control using Joy-Con and a
 - MATLAB과 실제 전원공급기 간의 통신 구현
 - 회전 및 병진 운동의 독립적인 제어
 
+<p align="center">
+  <img src="mns_coordinate.png" width="650">
+</p>
+<p align="center">
+  <em>Experimental MNS platform and XYZ coordinate system</em>
+</p>
+
 ## 2. My Contributions
 
 - MNS 기초 제어 코드 분석 및 수정
@@ -56,6 +63,13 @@ flowchart LR
 | Operating Mode | DC |
 | Control Method | Manual Open-loop Control |
 
+<p align="center">
+  <img src="system_overview.png" width="750">
+</p>
+<p align="center">
+  <em>Reference configuration of the Magnetic Navigation System</em>
+</p>
+
 ## 4. Magnetic Navigation System
 
 MNS는 균일 자기장과 자기장 구배를 생성하는 코일들로 구성됩니다.
@@ -73,6 +87,15 @@ MNS는 균일 자기장과 자기장 구배를 생성하는 코일들로 구성�
 | GSC | Gradient Saddle Coil | Gradient Field |
 
 현재 제어 프로그램에서는 HC, USCy, MC, GSC의 4개 코일 계통을 사용합니다.
+
+<details>
+<summary>Coil Wiring and Hardware Connections</summary>
+
+<p align="center">
+  <img src="coil_wiring.jpg" width="350">
+</p>
+
+</details>
 
 ### 4.2 Hardware Specifications
 
