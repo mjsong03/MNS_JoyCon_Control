@@ -1,8 +1,6 @@
 # MNS_JoyCon_Control
 MATLAB-based magnetic robot rotation and translation control using Joy-Con and a Magnetic Navigation System (MNS).
 
-# MNS Joy-Con Control
-
 > MATLAB-based Magnetic Robot Actuation using a Magnetic Navigation System
 
 - **Period** : 2025.02 – 2025.04
@@ -11,8 +9,6 @@ MATLAB-based magnetic robot rotation and translation control using Joy-Con and a
 - **Tech Stack** : MATLAB, Serial Communication, Electromagnetics
   
 전자기 코일로 구성된 MNS(Magnetic Navigation System)와 Joy-Con을 활용하여 자기 로봇의 회전 및 병진 운동을 제어하는 프로젝트입니다.
-
-`MATLAB` `Electromagnetics` `Serial Communication` `Robotics` `Open-loop Control`
 
 ## 1. Overview
 
@@ -30,7 +26,16 @@ MATLAB-based magnetic robot rotation and translation control using Joy-Con and a
 - MATLAB과 실제 전원공급기 간의 통신 구현
 - 회전 및 병진 운동의 독립적인 제어
 
-## 2. System Architecture
+## 2. My Contributions
+
+- MNS 기초 제어 코드 분석 및 수정
+- Joy-Con 입력과 코일 구동 명령 간의 매핑
+- 코일 파라미터 기반 전류 및 전압 계산 알고리즘 구현
+- 시리얼 통신 기반 다중 채널 전원공급기 제어
+- 회전 및 병진 구동 모드의 독립적인 프로그램 구성
+- 실제 MNS 장비를 활용한 자기 로봇 구동 실험
+- 
+## 3. System Architecture
 
 ```mermaid
 flowchart LR
@@ -51,13 +56,13 @@ flowchart LR
 | Operating Mode | DC |
 | Control Method | Manual Open-loop Control |
 
-## 3. Magnetic Navigation System
+## 4. Magnetic Navigation System
 
 MNS는 균일 자기장과 자기장 구배를 생성하는 코일들로 구성됩니다.
 
 균일 자기장은 자기 로봇의 방향을 제어하는 데 사용되며, 자기장 구배는 자기 로봇에 병진력을 발생시키는 데 사용됩니다.
 
-### 3.1 Coil Configuration
+### 4.1 Coil Configuration
 
 | Coil | Description | Function |
 |---|---|---|
@@ -69,7 +74,7 @@ MNS는 균일 자기장과 자기장 구배를 생성하는 코일들로 구성�
 
 현재 제어 프로그램에서는 HC, USCy, MC, GSC의 4개 코일 계통을 사용합니다.
 
-### 3.2 Hardware Specifications
+### 4.2 Hardware Specifications
 
 연구실 MNS 제작 자료에 기록된 실제 측정 사양입니다.
 
@@ -79,7 +84,7 @@ MNS는 균일 자기장과 자기장 구배를 생성하는 코일들로 구성�
 | Resistance [Ω] | 8.4 | 11.1 | 9.2 | 6.3 | 10.4 |
 | Inductance [mH] | 250 | 319 | 231 | 123.8 | 198 |
 
-### 3.3 Control Parameters
+### 4.3 Control Parameters
 
 MATLAB 제어 프로그램에서 전압 계산에 사용한 파라미터입니다.
 
@@ -91,9 +96,9 @@ MATLAB 제어 프로그램에서 전압 계산에 사용한 파라미터입니�
 
 제어 코드의 저항 파라미터와 연구실 제작 자료의 실측 저항 사이에는 차이가 있으며, 정밀 제어를 위해서는 실제 구동 장비를 기준으로 추가 보정이 필요합니다.
 
-## 4. Mathematical Model
+## 5. Mathematical Model
 
-### 4.1 Magnetic Torque
+### 5.1 Magnetic Torque
 
 자기 모멘트를 갖는 자석에 외부 자기장이 인가되면 자기 토크가 발생합니다.
 
@@ -107,7 +112,7 @@ $$
 
 외부 자기장의 방향을 변화시켜 자기 로봇의 회전 운동을 유도합니다.
 
-### 4.2 Magnetic Force
+### 5.2 Magnetic Force
 
 공간적으로 불균일한 자기장 내에서 자기 로봇에 작용하는 힘은 다음과 같습니다.
 
@@ -120,7 +125,7 @@ $$
 
 자기장 구배를 변화시켜 자기 로봇의 병진 운동을 유도합니다.
 
-### 4.3 Voltage Calculation
+### 5.3 Voltage Calculation
 
 제어 코드에서는 원형 코일 중심의 자기장 관계식을 이용한 근사 모델을 적용하였습니다.
 
@@ -159,9 +164,9 @@ $$
 현재 구현에서는 동일한 근사식을 각 코일의 구동 명령 변환에 사용합니다.
 코일 형상별 정밀 자기장 모델과 자기장 구배에 대한 별도의 교정은 향후 개선 사항입니다.
 
-## 5. Control Implementation
+## 6. Control Implementation
 
-### 5.1 Rotation Control
+### 6.1 Rotation Control
 
 **`main_rotation.m`**
 
@@ -209,7 +214,7 @@ Vg = Rg*Ig;
 | COM4 | CH2 | MC |
 | COM4 | CH3 | GSC |
 
-### 5.3 Input Processing
+### 6.3 Input Processing
 
 버튼을 길게 누를 경우 구동 상태가 반복적으로 전환되는 문제를 방지하기 위해 상승 에지 검출 방식을 적용하였습니다.
 
@@ -230,7 +235,7 @@ end
 | B Button | Enable / Disable voltage commands |
 | Start Button | Normal shutdown |
 
-## 6. Repository Structure
+## 7. Repository Structure
 
 ```text
 MNS_JoyCon_Control/
@@ -248,7 +253,7 @@ MNS_JoyCon_Control/
 
 각 메인 프로그램에 필요한 코일 상수 선언, 통신 초기화, 전압 송신 및 정상 종료 처리를 포함하여 독립적으로 구성하였습니다.
 
-## 7. Experimental Results
+## 8. Experimental Results
 
 실제 MNS 장비를 활용하여 다음 동작을 확인하였습니다.
 
@@ -259,7 +264,7 @@ MNS_JoyCon_Control/
 
 기존 실험에서 구동 동작을 확인하였으며, 현재 저장소에 정리된 독립 실행 버전은 추가적인 하드웨어 검증이 필요합니다.
 
-## 8. Limitations & Future Work
+## 9. Limitations & Future Work
 
 ### Current Limitations
 
@@ -276,14 +281,6 @@ MNS_JoyCon_Control/
 - 영상 피드백을 활용한 폐루프 제어
 - 목표 경로 기반 자동 궤적 추종
 
-## 9. My Contributions
-
-- MNS 기초 제어 코드 분석 및 수정
-- Joy-Con 입력과 코일 구동 명령 간의 매핑
-- 코일 파라미터 기반 전류 및 전압 계산 알고리즘 구현
-- 시리얼 통신 기반 다중 채널 전원공급기 제어
-- 회전 및 병진 구동 모드의 독립적인 프로그램 구성
-- 실제 MNS 장비를 활용한 자기 로봇 구동 실험
 
 ## Acknowledgements
 
